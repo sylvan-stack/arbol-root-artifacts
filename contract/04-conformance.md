@@ -9,6 +9,16 @@ The *conformance suite* of the Root Contract is one program that checks a Trunk 
 
 It follows the conventions of the [Driver Contract](../../arbol/driver-contract/README.md#conventions) and the additions in this chapter's [README](README.md#conventions). It is to the Trunks what [DRV-5](../../arbol/driver-contract/05-conformance.md) is to the Drivers. Its forms are technical choices made on 15 October 2026 ([RCT-D26](#decisions), RCT-D27). The owner answered the open questions on 15 October 2026, among them that a Trunk Build, like a Driver, is tested in a separate test folder of its own (RCT-D29), and the specification was accepted the same day.
 
+## Exchange format-2 qualification
+
+Qualify both Trunks with the exact compatible runtime, Backend and cleanup payloads. Cover first acceptance, list and follow, control, Backend restart, exact-Build settlement and non-destructive handling of malformed or unknown records. Recover each retained format-1 fixture during drain, including committed acceptance after a lost reply, unpublished staging and an unsaved terminal result. Missing assignments and unreadable inventory preserve pending state and referenced Builds. Exercise stale and direct entry paths, interruption at each maintenance transition, rollback before reopening and format-1-only refusal afterward. Qualify the Backend's independent recovery notes through BKD-0. Use an isolated installation for constructed faults and inspect selected stable artifacts after authorized activation.
+
+<!-- sources:
+arbol-root:@artifact/contract/00-overview.md#Exchange format-2 release and admission
+arbol-root:@artifact/contract/02-starting-stopping-and-settling.md#Exact-Build settlement across Exchange formats
+arbol:@artifact/backend/00-the-arbol-backend.md#Recovery note format 2
+-->
+
 ## Scope
 
 Covered: where the suite lives and how it is started, the home, the database server and the Root record it makes, the stand-in Driver, shorter waits and a Trunk that hangs on purpose, the scenarios, how a Trunk Build's check runs the suite.
@@ -139,6 +149,7 @@ A Trunk:
 |---|---|---|---|
 | RCT-4.4 | pass every scenario for every version in its `rootContracts`, as a check of the kind `contract` of every Build | New | contract: `contract-1` in `trunks/trivial/arbol-build.json` of arbol-trunk; all 18 scenarios with R16 after each pass against installed working Build 3 (SYL-180) |
 | RCT-4.5 | divide by the number in `ARBOL_TEST_TIME_SCALE` the waits this specification lists as divided, and stop its work for ever once it has written the first event of its first Driver run, keeping its watch on itself, when `ARBOL_TEST_HANG` is `1` | New | contract: R6 and R7 (SYL-176); unit: `TimeScaledWaits`, `DeliberateHang`, `Watching`, `Loop`, `StoppingTheRun` and `Termination` in `trunks/trivial/tests/` of `arbol-trunk` |
+| RCT-4.6 | verify both record formats, both Trunks, settlement and pruning, stale entry refusal, interrupted cutover and rollback against the exact release | RCT-D38 | isolated qualification and installed verification |
 
 ## Interface
 

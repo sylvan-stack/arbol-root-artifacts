@@ -9,6 +9,14 @@ This specification follows a [Chat Exchange](../../arbol/GLOSSARY.md#chat-exchan
 
 It follows the conventions of the [Driver Contract](../../arbol/driver-contract/README.md#conventions) and the additions in this chapter's [README](README.md#conventions). It makes exact what [ARC-2](../../arbol/architecture/02-chat-exchange-across-components.md) and [ARC-3](../../arbol/architecture/03-stuck-trunks.md) say of these steps, and carries the rules of ARC-3 and [ARC-0](../../arbol/architecture/00-components-and-boundaries.md#small-model-calls) for a silent Driver and for small calls. The owner decided on 15 October 2026 what sending a message again does ([RCT-D15](#decisions)); the other forms are technical choices made the same day. The owner answered the open questions on 15 October 2026, that the replaced answer is deleted (RCT-D16) and that telling a silent Driver from a command left in the background is left to future Trunks (RCT-D30), and the specification was accepted the same day.
 
+## Exact-Build settlement across Exchange formats
+
+Under RCT-D38 an existing format-1 Exchange settles through its recorded exact format-1 Trunk Build. Keep its record and original assignment intact while retained. Verify process and directory custody and reconcile the same Exchange, chat, Trunk and Build with PostgreSQL. Format-2 Exchanges settle through their exact recorded Build with format 2. Keep the necessary exact prior Build and release evidence until each assignment is accounted for. An abandoned pre-acceptance directory may be recovered through the existing lifecycle procedure only after proving the database has no corresponding acceptance. Unreadable records, missing or unverified builds, unresolved open rows and uncertain acceptance remain pending and block the exclusive transition.
+
+<!-- sources:
+arbol-root:@artifact/contract/01-the-exchange-folder.md#Single-installation Exchange record format 2
+-->
+
 ## Scope
 
 Covered: accepting a message and refusing one, a repeat after a lost answer, the background and the foreground, the process group, stop, the termination signal, the end and its causes, a Driver that falls silent, small calls, a database that cannot be reached, settling, sending a message again, how the Root manager uses a Trunk.
@@ -414,6 +422,7 @@ Arbol:
 | ID | Arbol must… | Origin | Verified by |
 |---|---|---|---|
 | RCT-2.16 | show an Exchange as stopped only once its end says `cancelled`, and show a failed Exchange with its cause, a code it does not know with its message | Changed | backend forwarding of known/unknown send refusal codes/messages: `sending.refusal`, `sending.safe-errors`, `sending.error-shape` (SYL-250); Backend control/record-end boundaries are qualified below; actual window journey remains SYL-257 Backend stop/answer/live boundaries: `stop.forwarding`, `stop.safe-errors`, `stop.confirmed-end`, `answers.form`, `answers.current-ask`, `live.saved` (SYL-251); actual window journey remains SYL-257. |
+| RCT-2.24 | settle formats 1 and 2 only through the exact recorded compatible Trunk Build, preserving uncertain and unresolved work under its original assignment | RCT-D38 | settlement and restart qualification |
 
 ## Interface
 
