@@ -264,8 +264,8 @@ Every reader of an Exchange folder:
 |---|---|---|---|
 | RCT-1.9 | skip a folder whose name starts with a dot and a last line of `events.jsonl` that does not end with a newline, and ignore every field, line and event type it does not know | New | Root manager part: unit `root.list-states`, `root.list-boundary`, `root.list-forward-compatible`, `root.list-form` (SYL-182); it reads no events file. Backend: `live.private-files`, `live.partial-line`, `live.forward-compatibility`, `live.malformed-lines`, `live.streaming-metadata`, `live.outside-folder` (SYL-251). |
 | RCT-1.10 | take a record's process as living only when a process with its `pid` exists and was started at its `startedAt`, give or take two seconds | New | Root manager part: unit `root.list-process`, `root.list-process-environment`, `root.list-record-validation` (SYL-182). Backend: `live.process-identity`, `live.process-environment`, `live.process-failure`, `live.record-validation` (SYL-251). |
-| RCT-1.13 | write and preserve the single-installation Exchange record format 2 on new enabled successor starts, with existing record fields, identity, and atomic publication | RCT-D38 | both Trunks' release qualification |
-| RCT-1.14 | read and project the actual validated format-1 or format-2 discriminator through runtime and Backend paths and fail closed on unknown, malformed or incomplete inventory in Build cleanup | RCT-D38 | runtime and cleanup qualification |
+| RCT-1.13 <!-- c29cf4a8-f36b-4142-9f60-1fd0b6522d8e --> | write and preserve the single-installation Exchange record format 2 on new enabled successor starts, with existing record fields, identity, and atomic publication | RCT-D38 | both Trunks' release qualification |
+| RCT-1.14 <!-- be80d257-0b2a-42cc-9573-5934b831b20d --> | read and project the actual validated format-1 or format-2 discriminator through runtime and Backend paths and fail closed on unknown, malformed or incomplete inventory in Build cleanup | RCT-D38 | runtime and cleanup qualification |
 
 ## Interface
 

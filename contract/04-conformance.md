@@ -149,7 +149,7 @@ A Trunk:
 |---|---|---|---|
 | RCT-4.4 | pass every scenario for every version in its `rootContracts`, as a check of the kind `contract` of every Build | New | contract: `contract-1` in `trunks/trivial/arbol-build.json` of arbol-trunk; all 18 scenarios with R16 after each pass against installed working Build 3 (SYL-180) |
 | RCT-4.5 | divide by the number in `ARBOL_TEST_TIME_SCALE` the waits this specification lists as divided, and stop its work for ever once it has written the first event of its first Driver run, keeping its watch on itself, when `ARBOL_TEST_HANG` is `1` | New | contract: R6 and R7 (SYL-176); unit: `TimeScaledWaits`, `DeliberateHang`, `Watching`, `Loop`, `StoppingTheRun` and `Termination` in `trunks/trivial/tests/` of `arbol-trunk` |
-| RCT-4.6 | verify both record formats, both Trunks, settlement and pruning, stale entry refusal, interrupted cutover and rollback against the exact release | RCT-D38 | isolated qualification and installed verification |
+| RCT-4.6 <!-- a62ef376-89dd-4cb3-b36e-9c8cc041fa63 --> | verify both record formats, both Trunks, settlement and pruning, stale entry refusal, interrupted cutover and rollback against the exact release | RCT-D38 | isolated qualification and installed verification |
 
 ## Interface
 
