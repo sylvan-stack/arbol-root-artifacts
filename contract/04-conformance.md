@@ -5,6 +5,18 @@ status: implemented
 ---
 # Root Contract · 04 Conformance
 
+## Single-database amendment
+
+The [ARC-4](../../arbol/architecture/04-single-database.md) qualification runs in disposable state. Prior Root-based results below remain historical evidence. Keep the retained lifecycle scenarios and require these additional observations:
+
+- Launch default and explicit Builds on a compatible schema; a wrong version, too-low revision and legacy-only metadata are refused before writes. Exercise both direct and backend paths.
+- Accept one detached Exchange with a durable matching UUID/Build receipt. Restart App/backend, change a default, and repeat the same UUID before and after cleanup. Rediscover and control the original Exchange without new inference or reassignment. Exercise normal stop and a verified process-group escalation.
+- Interrupt a Trunk or make its final write unavailable. Recover a recorded end and an interrupted pending result, repeat settlement after a simulated lost commit response, and verify no duplicate rows/Driver run. Incompatible pending files stay present and block maintenance.
+- Race admission and an unresolved start against drainage. Block new paths; allow control and settlement of accepted work; prove no writer survives the exclusive fence and the snapshot includes the drained result.
+
+This amendment applies to the release governed by ARC-4 upon its acceptance. The prior text, IDs, Decisions and qualification below retain their original scope.
+
+
 The *conformance suite* of the Root Contract is one program that checks a Trunk Build against this contract. It starts the Build's program as `arbol-root` and a person would, in a home folder of its own that holds a Root record for the test, with a stand-in that plays a Driver from a script and a database server of its own with a database made from `layout.sql`, and it judges what the Trunk prints, leaves in its folder and writes in the tables. For example, `rct-conformance.py --trunk "$ARBOL_BUILD_DIR/bin/arbol-trunk-trivial" --root-contract 1` runs every scenario against one Build of the Trivial Trunk. This specification states where the suite lives and how it is started, what it sets up for each scenario, the stand-in Driver, the scenarios and what each judges, and how a Trunk Build's check runs it. It matters because a Trunk that passes it can be started, listed, stopped and settled by every Root manager of its version and shown by its backend without either knowing which Trunk it is; and because version 1 accepted each step on tests and isolated harnesses while the installed application was seldom run from end to end, and a test fixture dropped tables in whatever database it reached.
 
 It follows the conventions of the [Driver Contract](../../arbol/driver-contract/README.md#conventions) and the additions in this chapter's [README](README.md#conventions). It is to the Trunks what [DRV-5](../../arbol/driver-contract/05-conformance.md) is to the Drivers. Its forms are technical choices made on 15 October 2026 ([RCT-D26](#decisions), RCT-D27). The owner answered the open questions on 15 October 2026, among them that a Trunk Build, like a Driver, is tested in a separate test folder of its own (RCT-D29), and the specification was accepted the same day.
