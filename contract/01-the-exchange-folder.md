@@ -174,7 +174,7 @@ Two limits keep the file in bounds ([RCT-D10](#decisions)):
 
 Where the Trunk leaves lines out, the Driver's `seq` has gaps in the file; `n` never has.
 
-Observed in version 1: the text not yet sealed, the running usage, rate-limit pauses and the Driver's copy of the last 300 seconds of events, kept for replay, lived only in process memory; a crash or a reboot lost them, and a window opened late missed the unsealed text. A queue of 256 notifications crashed the Codex Driver at the 257th, and a spool on disk had no limit.
+Observed in version 1: the text not yet sealed, the running usage, rate-limit pauses and the Driver's copy of the last 300 seconds of events, kept for replay, lived only in process memory; a crash or the end of the process lost them, and a window opened late missed the unsealed text. A queue of 256 notifications crashed the Codex Driver at the 257th, and a spool on disk had no limit.
 
 Historical evidence (frozen version 1; ordinary locators, not Source Refs):
 
@@ -322,7 +322,7 @@ Every time has the form that JavaScript's `toISOString` writes, such as `2026-10
 
 Not to be reproduced.
 
-- **Live state only in memory.** The text not yet sealed, the running usage and the Driver's copy of recent events for replay were lost on a crash or a reboot.
+- **Live state only in memory.** The text not yet sealed, the running usage and the Driver's copy of recent events for replay were lost on a crash or when the process ended.
 - **No sign of life.** There was no heartbeat and no time limit; a scan called a chat stalled after 15 minutes and did nothing about it.
 - **Buffers without a sound limit.** A full queue crashed a Driver, and a spool on disk could grow without end.
 
