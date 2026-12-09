@@ -26,7 +26,6 @@ Reopen only after verifying both format-2 Trunks, the compatible Backend/runtime
 
 <!-- sources:
 arbol:@artifact/architecture/04-single-database.md#Maintenance and writer admission
-forester:@artifact/sagas/sylvan-stack/arbol-format-2-migration/exchange-record-format-migration/exchange-format-2.md#Proposed installed cutover
 -->
 
 ## Scope
